@@ -1,0 +1,201 @@
+# Sanitized EDA tool log: vendor legal banners and lab host/user paths redacted for public portfolio distribution.
+# All quantitative tool outputs, compare counts, and verification verdicts are verbatim from the original run.
+                          CONFORMAL (R)
+                   Version 20.20-s200 (01-Feb-2021) (64 bit executable)
+   Copyright (c) Cadence Design Systems, Inc., 1997-2020. All Rights Reserved
+
+
+# [Tool copyright/EULA banner line redacted for public distribution]
+# [Tool copyright/EULA banner line redacted for public distribution]
+# [Tool copyright/EULA banner line redacted for public distribution]
+
+// Warning: This version is 2119 days old. You can download the latest version from http://downloads.cadence.com.
+
+// Command: add notranslate modules ram_256x16A -both
+// Command: read design -verilog -golden \
+//              ../libraries/memories/ram_256x16A.v \
+//              ../02_rtl/mem_wrapper.v \
+//              ../02_rtl/sync_fifo.v \
+//              ../02_rtl/uart_rx.v \
+//              ../02_rtl/uart_tx.v \
+//              ../02_rtl/spi_master.v \
+//              ../02_rtl/uart_spi_bridge.v
+// Parsing file ../libraries/memories/ram_256x16A.v ...
+// Parsing file ../02_rtl/mem_wrapper.v ...
+// Parsing file ../02_rtl/sync_fifo.v ...
+// Parsing file ../02_rtl/uart_rx.v ...
+// Parsing file ../02_rtl/uart_tx.v ...
+// Parsing file ../02_rtl/spi_master.v ...
+// Parsing file ../02_rtl/uart_spi_bridge.v ...
+// Warning: (RTL1.5c) Index computation might overflow the resolved expression size
+// Warning:   on line 98 at column 62 in file '../02_rtl/uart_tx.v'
+// Golden root module is set to 'uart_spi_bridge'
+// Warning: (RTL1.2) Variable/signal is assigned by multiple non-blocking assignments (occurrence:8)
+// Warning: (RTL1.5b) Potential loss of RHS msb or carry-out bit (occurrence:23)
+// Warning: (RTL1.5c) Index computation might overflow the resolved expression size (occurrence:1)
+// Warning: (RTL3.1) Variable/signal is unassigned in asynchronous set/reset (occurrence:32)
+// Note: (RTL5.5a) Default case item with non-X assignment(s) (occurrence:7)
+// Note: (RTL5.7) Default case item with inconsistent assignment(s). (occurrence:5)
+// Warning: (RTL7.3) Array index in RHS might be out of range (occurrence:3)
+// Warning: (RTL7.4) Array index in LHS might be out of range (occurrence:2)
+// Warning: (RTL7.10a) Comparison with different data sizes (occurrence:11)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:16)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:8)
+// Warning: (RTL23) Flop with asynchronous hold might cause non-equivalence with synthesized netlist (occurrence:32)
+// Warning: (DIR6.1) Ignored compiler directive is detected (occurrence:7)
+// Warning: (DIR6.2) Supported compiler directive is detected (occurrence:2)
+// Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:1)
+// Warning: Total black box modules referenced in Golden = 1
+// Note: Read VERILOG design successfully
+// Command: read design -verilog -revised \
+//              ../libraries/standard_cells/verilog/adk.v \
+//              ../libraries/memories/ram_256x16A.v \
+//              post_mbist_rtl/mem_wrapper.v \
+//              post_mbist_rtl/sync_fifo.v \
+//              post_mbist_rtl/uart_rx.v \
+//              post_mbist_rtl/uart_tx.v \
+//              post_mbist_rtl/spi_master.v \
+//              post_mbist_rtl/uart_spi_bridge.v \
+//              post_mbist_rtl/uart_spi_bridge_rtl1_tessent_sib_1.v \
+//              post_mbist_rtl/uart_spi_bridge_rtl1_tessent_sib_2.v \
+//              post_mbist_rtl/uart_spi_bridge_rtl1_tessent_mbist_bap.v \
+//              post_mbist_rtl/uart_spi_bridge_rtl1_tessent_mbist_c1_controller.v \
+//              post_mbist_rtl/uart_spi_bridge_rtl1_tessent_mbist_c1_interface_m1.v
+// Parsing file ../libraries/standard_cells/verilog/adk.v ...
+// Parsing file ../libraries/memories/ram_256x16A.v ...
+// Parsing file post_mbist_rtl/mem_wrapper.v ...
+// Parsing file post_mbist_rtl/sync_fifo.v ...
+// Parsing file post_mbist_rtl/uart_rx.v ...
+// Parsing file post_mbist_rtl/uart_tx.v ...
+// Parsing file post_mbist_rtl/spi_master.v ...
+// Parsing file post_mbist_rtl/uart_spi_bridge.v ...
+// Parsing file post_mbist_rtl/uart_spi_bridge_rtl1_tessent_sib_1.v ...
+// Parsing file post_mbist_rtl/uart_spi_bridge_rtl1_tessent_sib_2.v ...
+// Parsing file post_mbist_rtl/uart_spi_bridge_rtl1_tessent_mbist_bap.v ...
+// Parsing file post_mbist_rtl/uart_spi_bridge_rtl1_tessent_mbist_c1_controller.v ...
+// Parsing file post_mbist_rtl/uart_spi_bridge_rtl1_tessent_mbist_c1_interface_m1.v ...
+// Warning: (RTL1.5c) Index computation might overflow the resolved expression size
+// Warning:   on line 98 at column 62 in file 'post_mbist_rtl/uart_tx.v'
+// Revised root module is set to 'uart_spi_bridge'
+// Warning: (RTL1.2) Variable/signal is assigned by multiple non-blocking assignments (occurrence:8)
+// Warning: (RTL1.5b) Potential loss of RHS msb or carry-out bit (occurrence:23)
+// Warning: (RTL1.5c) Index computation might overflow the resolved expression size (occurrence:1)
+// Warning: (RTL3.1) Variable/signal is unassigned in asynchronous set/reset (occurrence:32)
+// Note: (RTL5.5a) Default case item with non-X assignment(s) (occurrence:11)
+// Note: (RTL5.6) Case statement with no default (occurrence:13)
+// Note: (RTL5.7) Default case item with inconsistent assignment(s). (occurrence:5)
+// Warning: (RTL7.2) Gate or transistor primitive is using weak attributes (occurrence:1)
+// Warning: (RTL7.3) Array index in RHS might be out of range (occurrence:3)
+// Warning: (RTL7.4) Array index in LHS might be out of range (occurrence:2)
+// Warning: (RTL7.10a) Comparison with different data sizes (occurrence:11)
+// Note: (RTL8.2) Latch(es) are inferred due to self assignment (occurrence:4)
+// Warning: (RTL10) Both posedge and negedge are used in different always/process (occurrence:30)
+// Warning: (RTL14) Signal has input but it has no output (occurrence:59)
+// Warning: (RTL14.1) Fanout load of the signal is removed (occurrence:108)
+// Warning: (RTL23) Flop with asynchronous hold might cause non-equivalence with synthesized netlist (occurrence:32)
+// Warning: (DIR4.1) Design includes one or more HDL directives or pragmas that Conformal does not support (occurrence:27)
+// Warning: (DIR6.1) Ignored compiler directive is detected (occurrence:9)
+// Warning: (DIR6.2) Supported compiler directive is detected (occurrence:310)
+// Note: (DIR6.3) Conditional compiler directive clause is effective (occurrence:10)
+// Warning: (IGN2.1) Delay value(s) are ignored (occurrence:5)
+// Note: (HRC1.2) Module/entity is not translated (blackboxed) (occurrence:1)
+// Note: (HRC3.5b) Open output port connection is detected (occurrence:36)
+// Warning: (HRC3.10a) An input port is declared, but it is not completely used in the module (occurrence:12)
+// Warning: (HRC3.16) A wire is declared, but not used in the module (occurrence:67)
+// Warning: (HRC4) Multiple root modules/entities found (occurrence:1)
+// Warning: Total black box modules referenced in Revised = 1
+// Note: Read VERILOG design successfully
+// Command: set root module uart_spi_bridge -both
+// Warning: Golden root module is already at 'uart_spi_bridge'
+// Warning: Revised root module is already at 'uart_spi_bridge'
+// Command: add pin constraints 0 ijtag_reset -revised
+// Command: add pin constraints 0 ijtag_tck   -revised
+// Command: add pin constraints 0 ijtag_ce    -revised
+// Command: add pin constraints 0 ijtag_se    -revised
+// Command: add pin constraints 0 ijtag_ue    -revised
+// Command: add pin constraints 0 ijtag_sel   -revised
+// Command: add pin constraints 0 ijtag_si    -revised
+// Command: add ignored outputs ijtag_so -revised
+// Command: add primary input u_rx_fifo/u_mem/u_sram_macro_interface_inst/BIST_INPUT_SELECT_reg/Q -pin -revised
+// Command: add primary input u_tx_fifo/u_mem/u_sram_macro_interface_inst/BIST_INPUT_SELECT_reg/Q -pin -revised
+// Command: add pin constraints 0 u_rx_fifo/u_mem/u_sram_macro_interface_inst/BIST_INPUT_SELECT_reg/Q -revised
+// Command: add pin constraints 0 u_tx_fifo/u_mem/u_sram_macro_interface_inst/BIST_INPUT_SELECT_reg/Q -revised
+// Command: set system mode lec
+// Processing Golden ...
+// Modeling Golden ...
+// Warning: (F34) Converted 24 X assignment(s) as don't care(s)
+// Processing Revised ...
+// Modeling Revised ...
+// Warning: (F34.3) Converted 24 X assignment(s) as E(s)
+// (F12) Converted 28 DFF(s) to DLAT(s) due to disabled clock port(s)
+// Warning: Golden and Revised have different numbers of key points:
+// Golden  key points = 547
+// Revised key points = 848
+// Mapping key points ...
+// Warning: Revised has 24 unmapped key points
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Golden            4      6      535    2         547     
+--------------------------------------------------------------------------------
+Revised           4      6      535    2         547     
+================================================================================
+Unmapped points:
+================================================================================
+Revised:
+--------------------------------------------------------------------------------
+Unmapped points   DFF    DLAT   E         Total   
+--------------------------------------------------------------------------------
+Unreachable       240    37     0         277     
+Not-mapped        0      0      24        24      
+================================================================================
+// Warning: Key point mapping is incomplete
+// Command: map key points
+// Mapping key points ...
+// Warning: Revised has 24 unmapped key points
+================================================================================
+Mapped points: SYSTEM class
+--------------------------------------------------------------------------------
+Mapped points     PI     PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Golden            4      6      535    2         547     
+--------------------------------------------------------------------------------
+Revised           4      6      535    2         547     
+================================================================================
+Unmapped points:
+================================================================================
+Revised:
+--------------------------------------------------------------------------------
+Unmapped points   DFF    DLAT   E         Total   
+--------------------------------------------------------------------------------
+Unreachable       240    37     0         277     
+Not-mapped        0      0      24        24      
+================================================================================
+// Warning: Key point mapping is incomplete
+// Command: add compared points -all
+// 543 compared points added to compare list
+// Command: compare
+================================================================================
+Compared points      PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Equivalent           6      535    2         543     
+================================================================================
+// Command: report compare data -nonequivalent
+0 Non-equivalent point(s) reported
+0 compared point(s) reported
+================================================================================
+Compared points      PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Equivalent           6      535    2         543     
+================================================================================
+// Command: report compare data -abort
+0 Abort point(s) reported
+0 compared point(s) reported
+================================================================================
+Compared points      PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Equivalent           6      535    2         543     
+================================================================================
+// Command: exit -f

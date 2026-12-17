@@ -1,0 +1,24 @@
+Reporting 3 scan chains (muxed_scan)
+ 
+Chain 1: AutoChain_1 
+  scan_in:      DFT_sdi_1 
+  scan_out:     DFT_sdo_1   
+  shift_enable: SE (active high) 
+  clock_domain: clk (edge: rise)
+  length: 670
+------------------------
+Chain 2: AutoChain_2 
+  scan_in:      DFT_sdi_2 
+  scan_out:     DFT_sdo_2   
+  shift_enable: SE (active high) 
+  clock_domain: ijtag_tck (edge: fall)
+  length: 29
+------------------------
+Chain 3: AutoChain_3 
+  scan_in:      DFT_sdi_3 
+  scan_out:     DFT_sdo_3   
+  shift_enable: SE (active high) 
+  clock_domain: ijtag_tck (edge: rise)
+  length: 21
+------------------------
+

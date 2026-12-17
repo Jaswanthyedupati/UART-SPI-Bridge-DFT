@@ -1,0 +1,10 @@
+# Enforce consistent line endings across Unix EDA environments and Windows
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Git LFS tracking for large/binary artifacts and waveforms if ever archived
+*.vcd filter=lfs diff=lfs merge=lfs -text
+*.wlf filter=lfs diff=lfs merge=lfs -text
+*.fsdb filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text

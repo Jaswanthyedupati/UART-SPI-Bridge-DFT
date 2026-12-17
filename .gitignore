@@ -1,0 +1,68 @@
+# =====================================================================
+# LICENSED PDK / EDA LIBRARIES -- NEVER COMMIT
+# =====================================================================
+*.lib
+*.db
+*.lef
+*.gds
+*.cdl
+*.tcelllib
+gsclib045/
+gpdk045/
+libraries/
+library/
+**/lib/
+**/libs/
+techlib_combined.v
+
+# =====================================================================
+# REGENERABLE VENDOR-GENERATED MBIST IP & WORK DIRECTORIES
+# (Excluded so the public repo carries zero proprietary vendor RTL)
+# =====================================================================
+dft/mbist/post_mbist_rtl/
+dft/mbist/tsdb_outdir/
+dft/mbist/simulation_outdir/
+dft/mbist/tessent_work/
+dft/mbist/tessent_logs/
+dft/mbist/work_post_mbist/
+dft/atpg/modus_atpg/
+dft/atpg/tbdata/
+synthesis/outputs/
+synthesis/fv/
+work/
+fv/
+transcript
+vsim.wlf
+modelsim.ini
+*.log~
+*.cmd
+.simvision/
+INCA_libs/
+
+# =====================================================================
+# WAVEFORMS, BINARIES & BUILD TEMPS
+# =====================================================================
+*.vcd
+*.wlf
+*.fsdb
+*.vpd
+*.shm/
+*.trn
+*.dsn
+*.vvp
+out/
+sim_bridge
+sim_bridge.exe
+*.zip
+
+# =====================================================================
+# OS & EDITOR ARTIFACTS
+# =====================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+__pycache__/
+*.pyc

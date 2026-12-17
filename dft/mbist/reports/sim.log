@@ -1,0 +1,313 @@
+# Sanitized EDA tool log: vendor legal banners and lab host/user paths redacted for public portfolio distribution.
+# All quantitative tool outputs, compare counts, and verification verdicts are verbatim from the original run.
+<EDA_OR_LAB_PATH> -shell -log sim.log -replace -dofile insert_mbist.tcl
+//  Tessent Shell  2022.4    Tue Nov 29 21:19:37 GMT 2022
+# [Tool copyright/EULA banner line redacted for public distribution]
+//
+# [Tool copyright/EULA banner line redacted for public distribution]
+# [Tool copyright/EULA banner line redacted for public distribution]
+# [Tool copyright/EULA banner line redacted for public distribution]
+# [Tool copyright/EULA banner line redacted for public distribution]
+# [Tool copyright/EULA banner line redacted for public distribution]
+//
+//  Siemens software executing under x86-64 Linux on Sun Nov 15 12:12:45 IST 2026.
+//  64 bit version
+//  Host: <LAB_HOST> (15511 MB RAM, 65535 MB Swap)
+//
+//  command: # ==============================================================================
+//  command: # Tessent MemoryBIST Insertion Script (Stage 5)
+//  command: # Design: T02 — Synchronous UART-to-SPI Bridge (uart_spi_bridge)
+//  command: # Course: VLSI Testing & Design for Testability (Capstone Edition 4)
+//  command: # Flow:   Aligned strictly with Capstone Guide Page 10 & Lab 7 TSDB Flow
+//  command: # ==============================================================================
+//  command: # ------------------------------------------------------------------------------
+//  command: # Static Working Directories
+//  command: # ------------------------------------------------------------------------------
+//  command: set BASE_DIR  "<WORK_DIR>"
+//  command: set RTL_DIR   "$BASE_DIR/02_rtl"
+//  command: set MBIST_DIR "$BASE_DIR/04_mbist"
+//  command: set SYNTH_DIR "$BASE_DIR/05_synth"
+//  command: set LIB_DIR   "$BASE_DIR/libraries"
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 1: Set DFT Context for RTL-level Insertion & TSDB
+//  command: # ------------------------------------------------------------------------------
+//  command: set_context dft -rtl -design_id rtl1
+//  command: set_tsdb_output_directory tsdb_outdir
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 2: Read Tessent Cell Library & Memory Models
+//  command: # ------------------------------------------------------------------------------
+//  command: read_cell_library "$LIB_DIR/standard_cells/tessent/adk.tcelllib"
+//  Reading DFT Library file <WORK_DIR>/libraries/standard_cells/tessent/adk.tcelllib
+//  Finished reading file <WORK_DIR>/libraries/standard_cells/tessent/adk.tcelllib
+//  command: set_design_sources -format tcd_memory -y "$LIB_DIR/memories" -extension tcd_memory
+//  command: read_verilog "$LIB_DIR/memories/ram_256x16A.v" -exclude_from_file_dictionary
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 3: Read Design RTL Files
+//  command: # ------------------------------------------------------------------------------
+//  command: read_verilog "$RTL_DIR/mem_wrapper.v"
+//  command: read_verilog "$RTL_DIR/sync_fifo.v"
+//  command: read_verilog "$RTL_DIR/uart_rx.v"
+//  command: read_verilog "$RTL_DIR/uart_tx.v"
+//  command: read_verilog "$RTL_DIR/spi_master.v"
+//  command: read_verilog "$RTL_DIR/uart_spi_bridge.v"
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 4: Set Top-Level Design & Hierarchy Level
+//  command: # ------------------------------------------------------------------------------
+//  command: set_current_design uart_spi_bridge
+//  command: set_design_level physical_block
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 5: Define Clocks and DFT Requirements
+//  command: # ------------------------------------------------------------------------------
+//  command: add_clocks 0 clk -period 20ns -label clk
+//  command: set_dft_specification_requirements -memory_test on
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 6: Design Rule Checking (DRC) & Memory Discovery
+//  command: # ------------------------------------------------------------------------------
+//  command: check_design_rules 
+//  ---------------------------------------------------------------------------
+//  Begin RTL synthesis.
+//  --------------------
+//  Synthesized modules=1, Time=13.61 sec.
+//  Synthesized modules=1, Time=17.57 sec.
+//  Note: There were 2 modules selectively synthesized. There were also 24 sub-modules created by synthesis.
+//        Use 'get_module -filter is_synthesized' to see them.
+//        You can also use 'set_quick_synthesis_options -verbose on' to have the synthesis step report the
+//        synthesized module names in the transcript as they are being synthesized.
+//  ---------------------------------------------------------------------------
+//  Flattening process completed, cell instances=1564, gates=4343, PIs=4, POs=6, CPU time=0.01 sec.
+//  ---------------------------------------------------------------------------
+//  Begin circuit learning analyses.
+//  --------------------------------
+//  Learning completed, CPU time=0.00 sec.
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: puts " REPORTING DISCOVERED MEMORY INSTANCES (Must show u_rx_fifo and u_tx_fifo)"
+ REPORTING DISCOVERED MEMORY INSTANCES (Must show u_rx_fifo and u_tx_fifo)
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: report_memory_instances 
+//
+// Memory Instance: 'u_rx_fifo/u_mem/u_sram_macro'
+// ----------------------------------------------
+// bist_data_in_pipelining              : auto
+// physical_cluster_override            : 
+// memory_content_after_test            : 
+// power_domain_island                  : 
+// test_clock_override                  : 
+// use_in_memory_bist_dft_specification : on
+// use_in_memory_bisr_dft_specification : off
+// parent_cluster_module                : 
+// partitioning_group                   : 
+// repair_sharing                       : off
+//
+// Memory Instance: 'u_tx_fifo/u_mem/u_sram_macro'
+// ----------------------------------------------
+// bist_data_in_pipelining              : auto
+// physical_cluster_override            : 
+// memory_content_after_test            : 
+// power_domain_island                  : 
+// test_clock_override                  : 
+// use_in_memory_bist_dft_specification : on
+// use_in_memory_bisr_dft_specification : off
+// parent_cluster_module                : 
+// partitioning_group                   : 
+// repair_sharing                       : off
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 7: Create & Process DFT Specification (Inserts MBIST Controller & Collars)
+//  command: # ------------------------------------------------------------------------------
+//  command: create_dft_specification 
+//  
+//  Begin creation of DftSpecification(uart_spi_bridge,rtl1)
+//    Creation of RtlCells wrapper
+//    Creation of IjtagNetwork wrapper
+//    Creation of MemoryBist wrapper
+//    Creation of MemoryBisr wrapper
+//  
+//  Done  creation of DftSpecification(uart_spi_bridge,rtl1)
+//  
+//  command: report_config_data 
+
+DefaultsSpecification(user) {
+}
+DftSpecification(uart_spi_bridge,rtl1) {
+  IjtagNetwork {
+    HostScanInterface(ijtag) {
+      Sib(sti) {
+        Attributes {
+          tessent_dft_function : scan_tested_instrument_host;
+        }
+        Sib(mbist) {
+        }
+      }
+    }
+  }
+  MemoryBist {
+    ijtag_host_interface : Sib(mbist);
+    Controller(c1) {
+      clock_domain_label : clk;
+      Step {
+        MemoryInterface(m1) {
+          instance_name : u_rx_fifo/u_mem/u_sram_macro;
+        }
+        ReusedMemoryInterface(m2) {
+          instance_name : u_tx_fifo/u_mem/u_sram_macro;
+          reused_interface_id : m1;
+        }
+      }
+    }
+  }
+}
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: puts " INSERTING MEMORY BIST LOGIC (March C- Algorithm)"
+ INSERTING MEMORY BIST LOGIC (March C- Algorithm)
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: process_dft_specification 
+//  
+//  Begin processing of /DftSpecification(uart_spi_bridge,rtl1)
+//    --- IP generation phase ---
+//    Validation of IjtagNetwork
+//    Validation of MemoryBist
+//    Processing of IjtagNetwork
+//      Generating design files for IJTAG SIB module uart_spi_bridge_rtl1_tessent_sib_1
+//        Verilog RTL : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_1.v
+//        IJTAG ICL   : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_1.icl
+//        TCD Scan    : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_1.tcd_scan
+//        CTL         : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_1.ctl
+//        TCD         : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_1.tcd
+//        PDL         : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_1.pdl
+//      Generating design files for IJTAG SIB module uart_spi_bridge_rtl1_tessent_sib_2
+//        Verilog RTL : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_2.v
+//        IJTAG ICL   : ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_ijtag.instrument/uart_spi_bridge_rtl1_tessent_sib_2.icl
+//
+//      Loading the generated RTL verilog files (2) to enable instantiating the contained modules
+//      into the design.
+//    Processing of MemoryBist
+//      Generating the IJTAG ICL for the memories.
+//      Generating design files for MemoryBist Controller(c1)
+//  Warning: There are warnings issued while generating design files for MemoryBist controller(s).
+//           Review the messages in the following generation log files:
+//           ./tsdb_outdir/instruments/uart_spi_bridge_rtl1_mbist.instrument/uart_spi_bridge_rtl1_tessent_mbist_c1.generation_log
+//      Generating design files for Bist Access Port
+//
+//      Loading the generated RTL verilog files (3) to enable instantiating the contained modules
+//      into the design.
+//      Generating design files for MemoryBist controller assembly
+//    --- Instrument insertion phase ---
+//   Inserting instruments of type 'ijtag'
+//   Inserting instruments of type 'memory_bist'
+//  
+//    Writing out modified source design in ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design
+//    Writing out specification in ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_spec
+//  
+//  Done  processing of DftSpecification(uart_spi_bridge,rtl1)
+//  
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 8: Extract ICL Network (Must run BEFORE pattern gen & design import)
+//  command: # ------------------------------------------------------------------------------
+//  command: extract_icl 
+//  Note: Updating the hierarchical data model to reflect RTL design changes.
+//  Writing design source dictionary : ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design/uart_spi_bridge.design_source_dictionary
+//  ---------------------------------------------------------------------------
+//  Begin RTL synthesis.
+//  --------------------
+//  Synthesized modules=2, Time=31.27 sec.
+//  Note: There were 2 modules selectively synthesized. There were also 24 sub-modules created by synthesis.
+//        Use 'get_module -filter is_synthesized' to see them.
+//        You can also use 'set_quick_synthesis_options -verbose on' to have the synthesis step report the
+//        synthesized module names in the transcript as they are being synthesized.
+//  ---------------------------------------------------------------------------
+//  Warning: Rule FN1 violation occurs 4976 times
+//  Warning: Rule FN4 violation occurs 11 times
+//  Warning: Rule FP13 violation occurs 25 times
+//  Flattening process completed, cell instances=1673, gates=4793, PIs=11, POs=7, CPU time=0.01 sec.
+//  ---------------------------------------------------------------------------
+//  Begin circuit learning analyses.
+//  --------------------------------
+//  Learning completed, CPU time=0.00 sec.
+//  ---------------------------------------------------------------------------
+//  Begin ICL extraction.
+//  ---------------------
+//  ICL extraction completed, ICL instances=8, CPU time=0.02 sec.
+//  ---------------------------------------------------------------------------
+//  ---------------------------------------------------------------------------
+//  Begin ICL elaboration and checking.
+//  -----------------------------------
+//  ICL elaboration completed, CPU time=0.02 sec.
+//  ---------------------------------------------------------------------------
+//  Writing ICL file : ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design/uart_spi_bridge.icl
+//  Writing consolidated PDL file: ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design/uart_spi_bridge.pdl
+//  Extracting SDC...
+//  Writing SDC file: ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design/uart_spi_bridge.sdc
+//  Writing DFT info dictionary: ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design/uart_spi_bridge.dft_info_dictionary
+//  Writing IJTAG graybox files in directory: ./tsdb_outdir/dft_inserted_designs/uart_spi_bridge_rtl1.dft_inserted_design/ijtag_graybox
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 9: Pattern Specification, Generation & Simulation (QuestaSim)
+//  command: # ------------------------------------------------------------------------------
+//  command: create_patterns_specification 
+//  Creating '/PatternsSpecification(uart_spi_bridge,rtl1,signoff)'
+//    Getting patterns specifications for the 'ijtag' instrument type
+//    Getting patterns specifications for the 'memory_bist' instrument type
+//  command: process_patterns_specification 
+//  
+//  Begin processing of /PatternsSpecification(uart_spi_bridge,rtl1,signoff)
+//  
+//    Processing of /PatternsSpecification(uart_spi_bridge,rtl1,signoff)/Patterns(ICLNetwork)
+//  
+//      Creation of pattern 'ICLNetwork'
+//        Solving ICLNetworkVerify(uart_spi_bridge)
+//  
+//      Writing pattern file './tsdb_outdir/patterns/uart_spi_bridge_rtl1.patterns_signoff/ICLNetwork.v'
+//  
+//    Processing of /PatternsSpecification(uart_spi_bridge,rtl1,signoff)/Patterns(MemoryBist_P1)
+//      Processing of TestStep(go_nogo) instrument 'memory_bist'
+//  
+//      Creation of pattern 'MemoryBist_P1'
+//        Solving TestStep(go_nogo)
+//  
+//      Writing pattern file './tsdb_outdir/patterns/uart_spi_bridge_rtl1.patterns_signoff/MemoryBist_P1.v'
+//  
+//    Processing of /PatternsSpecification(uart_spi_bridge,rtl1,signoff)/Patterns(MemoryBist_ParallelRetentionTest_P1)
+//      Processing of TestStep(ParallelRetentionTest) instrument 'memory_bist'
+//  
+//      Creation of pattern 'MemoryBist_ParallelRetentionTest_P1'
+//        Solving TestStep(ParallelRetentionTest)
+//  
+//      Writing pattern file './tsdb_outdir/patterns/uart_spi_bridge_rtl1.patterns_signoff/MemoryBist_ParallelRetentionTest_P1.v'
+//      Writing simulation data dictionary file './tsdb_outdir/patterns/uart_spi_bridge_rtl1.patterns_signoff/simulation.data_dictionary'
+//  
+//  Done  processing of /PatternsSpecification(uart_spi_bridge,rtl1,signoff)
+//  
+//  Writing configuration data file './tsdb_outdir/patterns/uart_spi_bridge_rtl1.patterns_spec_signoff'.
+//  command: set_simulation_library_sources -v "$LIB_DIR/standard_cells/verilog/adk.v" -v "$LIB_DIR/memories/ram_256x16A.v"
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: puts " RUNNING MBIST SIMULATION IN QUESTASIM..."
+ RUNNING MBIST SIMULATION IN QUESTASIM...
+//  command: puts " Inspect signals: MBISTPG_EN, MBIST_COLLAR_EN, MBISTPG_DONE, MBISTPG_GO"
+ Inspect signals: MBISTPG_EN, MBIST_COLLAR_EN, MBISTPG_DONE, MBISTPG_GO
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: run_testbench_simulations 
+Starting 3 simulations for ./simulation_outdir/uart_spi_bridge_rtl1.simulation_signoff
+//  Waiting for the simulation(s) to complete
+
+unscheduled 0 queued 0 running 0 pass 3 fail 0
+//  command: # ------------------------------------------------------------------------------
+//  command: # Step 10: Export Genus Synthesis Design Import Script (PDF Stage 5 Final Step)
+//  command: # ------------------------------------------------------------------------------
+//  command: file mkdir "$SYNTH_DIR/scripts"
+//  command: write_design_import_script "$SYNTH_DIR/scripts/mbist_import_genus.tcl" -format genus -replace
+//  Writing file '<WORK_DIR>/05_synth/scripts/mbist_import_genus.tcl'.
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: puts " STAGE 5 TESSENT MEMORY BIST INSERTION COMPLETED SUCCESSFULLY"
+ STAGE 5 TESSENT MEMORY BIST INSERTION COMPLETED SUCCESSFULLY
+//  command: puts " Genus Import Script : $SYNTH_DIR/scripts/mbist_import_genus.tcl"
+ Genus Import Script : <WORK_DIR>/05_synth/scripts/mbist_import_genus.tcl
+//  command: puts " TSDB Output Dir     : $MBIST_DIR/tsdb_outdir/dft_inserted_designs"
+ TSDB Output Dir     : <WORK_DIR>/04_mbist/tsdb_outdir/dft_inserted_designs
+//  command: puts "=========================================================================="
+==========================================================================
+//  command: exit 

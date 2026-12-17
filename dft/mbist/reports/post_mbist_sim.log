@@ -1,0 +1,275 @@
+# Sanitized EDA tool log: vendor legal banners and lab host/user paths redacted for public portfolio distribution.
+# All quantitative tool outputs, compare counts, and verification verdicts are verbatim from the original run.
+Reading pref.tcl
+
+# 2022.4
+
+# vsim -c -lib work_post_mbist -t 1ps -do "run -all; quit -f" tb_uart_spi_bridge 
+# Start time: 16:21:17 on Nov 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim
+# //  Version 2022.4 linux Oct 18 2022
+# //
+# [Tool copyright/EULA banner line redacted for public distribution]
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# [Tool copyright/EULA banner line redacted for public distribution]
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# [Tool copyright/EULA banner line redacted for public distribution]
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_uart_spi_bridge(fast)
+# Loading work.buf02(fast)
+# Loading work.mux21(fast)
+# Loading work.cgand(fast)
+# Loading work.clock_mux21(fast)
+# Loading work.clock_buf02(fast)
+# Loading work.cgand(fast__1)
+# Loading work.clock_mux21(fast__1)
+# Loading work.dffr(fast)
+# Loading work.and02(fast)
+# run -all
+# ** Warning: (vsim-3534) [FOFIR] - Failed to open file "01_spec/stim.hex" for reading.
+# No such file or directory. (errno = ENOENT)    : ../03_tb/tb_uart_spi_bridge.v(154)
+#    Time: 0 ps  Iteration: 0  Instance: /tb_uart_spi_bridge
+# ** Warning: (vsim-3534) [FOFIR] - Failed to open file "spec/stim.hex" for reading.
+# No such file or directory. (errno = ENOENT)    : ../03_tb/tb_uart_spi_bridge.v(160)
+#    Time: 0 ps  Iteration: 0  Instance: /tb_uart_spi_bridge
+# ** Warning: (vsim-3534) [FOFIR] - Failed to open file "stim.hex" for reading.
+# No such file or directory. (errno = ENOENT)    : ../03_tb/tb_uart_spi_bridge.v(166)
+#    Time: 0 ps  Iteration: 0  Instance: /tb_uart_spi_bridge
+# =================================================================
+#  STARTING CAPSTONE STAGE 3: SELF-CHECKING VERIFICATION (HARDENED)
+#  Target Design: Synchronous UART-to-SPI Bridge
+#  Total Stimulus Bytes to Inject : 237
+#  Total Expected Response Bytes  : 206
+#  Total Expected SPI Transfers   : 126
+# =================================================================
+# [INFO] System reset released at 301000 ns. Streaming stimulus...
+# [MATCH] @581990000 ns | Byte # 0 [0x5a] Matched OK
+# [MATCH] @668810000 ns | Byte # 1 [0x00] Matched OK
+# [MATCH] @755630000 ns | Byte # 2 [0x01] Matched OK
+# [MATCH] @842450000 ns | Byte # 3 [0x01] Matched OK
+# [MATCH] @929270000 ns | Byte # 4 [0x02] Matched OK
+# [MATCH] @1104130000 ns | Byte # 5 [0x5a] Matched OK
+# [MATCH] @1190950000 ns | Byte # 6 [0x00] Matched OK
+# [MATCH] @1277770000 ns | Byte # 7 [0x00] Matched OK
+# [MATCH] @1364590000 ns | Byte # 8 [0x00] Matched OK
+# [MATCH] @1941430000 ns | Byte # 9 [0x5a] Matched OK
+# [MATCH] @2028250000 ns | Byte #10 [0x00] Matched OK
+# [MATCH] @2115070000 ns | Byte #11 [0x04] Matched OK
+# [MATCH] @2201890000 ns | Byte #12 [0x3a] Matched OK
+# [MATCH] @2288710000 ns | Byte #13 [0x41] Matched OK
+# [MATCH] @2375530000 ns | Byte #14 [0x48] Matched OK
+# [MATCH] @2462350000 ns | Byte #15 [0x4f] Matched OK
+# [MATCH] @2549170000 ns | Byte #16 [0x16] Matched OK
+# [MATCH] @4040710000 ns | Byte #17 [0x5a] Matched OK
+# [MATCH] @4127530000 ns | Byte #18 [0x00] Matched OK
+# [MATCH] @4214350000 ns | Byte #19 [0x10] Matched OK
+# [MATCH] @4301170000 ns | Byte #20 [0x56] Matched OK
+# [MATCH] @4387990000 ns | Byte #21 [0x5d] Matched OK
+# [MATCH] @4474810000 ns | Byte #22 [0x64] Matched OK
+# [MATCH] @4561630000 ns | Byte #23 [0x6b] Matched OK
+# [MATCH] @4648450000 ns | Byte #24 [0x72] Matched OK
+# [MATCH] @4735270000 ns | Byte #25 [0x79] Matched OK
+# [MATCH] @4822090000 ns | Byte #26 [0x80] Matched OK
+# [MATCH] @4908910000 ns | Byte #27 [0x87] Matched OK
+# [MATCH] @4995730000 ns | Byte #28 [0x8e] Matched OK
+# [MATCH] @5082550000 ns | Byte #29 [0x95] Matched OK
+# [MATCH] @5169370000 ns | Byte #30 [0x9c] Matched OK
+# [MATCH] @5256190000 ns | Byte #31 [0xa3] Matched OK
+# [MATCH] @5343010000 ns | Byte #32 [0xaa] Matched OK
+# [MATCH] @5429830000 ns | Byte #33 [0xb1] Matched OK
+# [MATCH] @5516650000 ns | Byte #34 [0xb8] Matched OK
+# [MATCH] @5603470000 ns | Byte #35 [0xbf] Matched OK
+# [MATCH] @5690290000 ns | Byte #36 [0xb8] Matched OK
+# [MATCH] @5777110000 ns | Byte #37 [0x5a] Matched OK
+# [MATCH] @5863930000 ns | Byte #38 [0xee] Matched OK
+# [MATCH] @5950750000 ns | Byte #39 [0x00] Matched OK
+# [MATCH] @6037570000 ns | Byte #40 [0xee] Matched OK
+# [MATCH] @6124390000 ns | Byte #41 [0x5a] Matched OK
+# [MATCH] @6211210000 ns | Byte #42 [0xfe] Matched OK
+# [MATCH] @6298030000 ns | Byte #43 [0x00] Matched OK
+# [MATCH] @6384850000 ns | Byte #44 [0xfe] Matched OK
+# [MATCH] @6471670000 ns | Byte #45 [0x5a] Matched OK
+# [MATCH] @6558490000 ns | Byte #46 [0x00] Matched OK
+# [MATCH] @6645310000 ns | Byte #47 [0x00] Matched OK
+# [MATCH] @6732130000 ns | Byte #48 [0x00] Matched OK
+# [MATCH] @7464590000 ns | Byte #49 [0x5a] Matched OK
+# [MATCH] @7551410000 ns | Byte #50 [0x00] Matched OK
+# [MATCH] @7638230000 ns | Byte #51 [0x06] Matched OK
+# [MATCH] @7725050000 ns | Byte #52 [0xe9] Matched OK
+# [MATCH] @7811870000 ns | Byte #53 [0xf0] Matched OK
+# [MATCH] @7898690000 ns | Byte #54 [0xf7] Matched OK
+# [MATCH] @7985510000 ns | Byte #55 [0xfe] Matched OK
+# [MATCH] @8072330000 ns | Byte #56 [0x05] Matched OK
+# [MATCH] @8159150000 ns | Byte #57 [0x0c] Matched OK
+# [MATCH] @8245970000 ns | Byte #58 [0xe5] Matched OK
+# [MATCH] @8332790000 ns | Byte #59 [0x5a] Matched OK
+# [MATCH] @8419610000 ns | Byte #60 [0x00] Matched OK
+# [MATCH] @8506430000 ns | Byte #61 [0x04] Matched OK
+# [MATCH] @8593250000 ns | Byte #62 [0x13] Matched OK
+# [MATCH] @8680070000 ns | Byte #63 [0x1a] Matched OK
+# [MATCH] @8766890000 ns | Byte #64 [0x21] Matched OK
+# [MATCH] @8853710000 ns | Byte #65 [0x28] Matched OK
+# [MATCH] @8940530000 ns | Byte #66 [0x7a] Matched OK
+# [MATCH] @9444970000 ns | Byte #67 [0x5a] Matched OK
+# [MATCH] @9531790000 ns | Byte #68 [0x00] Matched OK
+# [MATCH] @9618610000 ns | Byte #69 [0x07] Matched OK
+# [MATCH] @9705430000 ns | Byte #70 [0x2f] Matched OK
+# [MATCH] @9792250000 ns | Byte #71 [0x36] Matched OK
+# [MATCH] @9879070000 ns | Byte #72 [0x3d] Matched OK
+# [MATCH] @9965890000 ns | Byte #73 [0x44] Matched OK
+# [MATCH] @10052710000 ns | Byte #74 [0x4b] Matched OK
+# [MATCH] @10139530000 ns | Byte #75 [0x52] Matched OK
+# [MATCH] @10226350000 ns | Byte #76 [0x59] Matched OK
+# [MATCH] @10313170000 ns | Byte #77 [0xe3] Matched OK
+# [MATCH] @10399990000 ns | Byte #78 [0x5a] Matched OK
+# [MATCH] @10486810000 ns | Byte #79 [0x00] Matched OK
+# [MATCH] @10573630000 ns | Byte #80 [0x03] Matched OK
+# [MATCH] @10660450000 ns | Byte #81 [0x60] Matched OK
+# [MATCH] @10747270000 ns | Byte #82 [0x67] Matched OK
+# [MATCH] @10834090000 ns | Byte #83 [0x6e] Matched OK
+# [MATCH] @10920910000 ns | Byte #84 [0x38] Matched OK
+# [MATCH] @11425350000 ns | Byte #85 [0x5a] Matched OK
+# [MATCH] @11512170000 ns | Byte #86 [0x00] Matched OK
+# [MATCH] @11598990000 ns | Byte #87 [0x08] Matched OK
+# [MATCH] @11685810000 ns | Byte #88 [0x75] Matched OK
+# [MATCH] @11772630000 ns | Byte #89 [0x7c] Matched OK
+# [MATCH] @11859450000 ns | Byte #90 [0x83] Matched OK
+# [MATCH] @11946270000 ns | Byte #91 [0x8a] Matched OK
+# [MATCH] @12033090000 ns | Byte #92 [0x91] Matched OK
+# [MATCH] @12119910000 ns | Byte #93 [0x98] Matched OK
+# [MATCH] @12206730000 ns | Byte #94 [0x9f] Matched OK
+# [MATCH] @12293550000 ns | Byte #95 [0xa6] Matched OK
+# [MATCH] @12380370000 ns | Byte #96 [0x74] Matched OK
+# [MATCH] @12569770000 ns | Byte #97 [0x5a] Matched OK
+# [MATCH] @12656590000 ns | Byte #98 [0x00] Matched OK
+# [MATCH] @12743410000 ns | Byte #99 [0x00] Matched OK
+# [MATCH] @12830230000 ns | Byte #100 [0x00] Matched OK
+# [MATCH] @13504530000 ns | Byte #101 [0x5a] Matched OK
+# [MATCH] @13591350000 ns | Byte #102 [0x00] Matched OK
+# [MATCH] @13678170000 ns | Byte #103 [0x05] Matched OK
+# [MATCH] @13764990000 ns | Byte #104 [0xde] Matched OK
+# [MATCH] @13851810000 ns | Byte #105 [0xe5] Matched OK
+# [MATCH] @13938630000 ns | Byte #106 [0xec] Matched OK
+# [MATCH] @14025450000 ns | Byte #107 [0xf3] Matched OK
+# [MATCH] @14112270000 ns | Byte #108 [0xfa] Matched OK
+# [MATCH] @14199090000 ns | Byte #109 [0xa1] Matched OK
+# [MATCH] @14758470000 ns | Byte #110 [0x5a] Matched OK
+# [MATCH] @14845290000 ns | Byte #111 [0x00] Matched OK
+# [MATCH] @14932110000 ns | Byte #112 [0x08] Matched OK
+# [MATCH] @15018930000 ns | Byte #113 [0x01] Matched OK
+# [MATCH] @15105750000 ns | Byte #114 [0x08] Matched OK
+# [MATCH] @15192570000 ns | Byte #115 [0x0f] Matched OK
+# [MATCH] @15279390000 ns | Byte #116 [0x16] Matched OK
+# [MATCH] @15366210000 ns | Byte #117 [0x1d] Matched OK
+# [MATCH] @15453030000 ns | Byte #118 [0x24] Matched OK
+# [MATCH] @15539850000 ns | Byte #119 [0x2b] Matched OK
+# [MATCH] @15626670000 ns | Byte #120 [0x32] Matched OK
+# [MATCH] @15713490000 ns | Byte #121 [0xd4] Matched OK
+# [MATCH] @15902890000 ns | Byte #122 [0x5a] Matched OK
+# [MATCH] @15989710000 ns | Byte #123 [0x00] Matched OK
+# [MATCH] @16076530000 ns | Byte #124 [0x00] Matched OK
+# [MATCH] @16163350000 ns | Byte #125 [0x00] Matched OK
+# [MATCH] @17154150000 ns | Byte #126 [0x5a] Matched OK
+# [MATCH] @17240970000 ns | Byte #127 [0x00] Matched OK
+# [MATCH] @17327790000 ns | Byte #128 [0x08] Matched OK
+# [MATCH] @17414610000 ns | Byte #129 [0x6a] Matched OK
+# [MATCH] @17501430000 ns | Byte #130 [0x71] Matched OK
+# [MATCH] @17588250000 ns | Byte #131 [0x78] Matched OK
+# [MATCH] @17675070000 ns | Byte #132 [0x7f] Matched OK
+# [MATCH] @17761890000 ns | Byte #133 [0x86] Matched OK
+# [MATCH] @17848710000 ns | Byte #134 [0x8d] Matched OK
+# [MATCH] @17935530000 ns | Byte #135 [0x94] Matched OK
+# [MATCH] @18022350000 ns | Byte #136 [0x9b] Matched OK
+# [MATCH] @18109170000 ns | Byte #137 [0x1c] Matched OK
+# [MATCH] @18195990000 ns | Byte #138 [0x5a] Matched OK
+# [MATCH] @18282810000 ns | Byte #139 [0x00] Matched OK
+# [MATCH] @18369630000 ns | Byte #140 [0x06] Matched OK
+# [MATCH] @18456450000 ns | Byte #141 [0xa2] Matched OK
+# [MATCH] @18543270000 ns | Byte #142 [0xa9] Matched OK
+# [MATCH] @18630090000 ns | Byte #143 [0xb0] Matched OK
+# [MATCH] @18716910000 ns | Byte #144 [0xb7] Matched OK
+# [MATCH] @18803730000 ns | Byte #145 [0xbe] Matched OK
+# [MATCH] @18890550000 ns | Byte #146 [0xc5] Matched OK
+# [MATCH] @18977370000 ns | Byte #147 [0x3b] Matched OK
+# [MATCH] @19234670000 ns | Byte #148 [0x5a] Matched OK
+# [MATCH] @19321490000 ns | Byte #149 [0x00] Matched OK
+# [MATCH] @19408310000 ns | Byte #150 [0x06] Matched OK
+# [MATCH] @19495130000 ns | Byte #151 [0xcc] Matched OK
+# [MATCH] @19581950000 ns | Byte #152 [0xd3] Matched OK
+# [MATCH] @19668770000 ns | Byte #153 [0xda] Matched OK
+# [MATCH] @19755590000 ns | Byte #154 [0xe1] Matched OK
+# [MATCH] @19842410000 ns | Byte #155 [0xe8] Matched OK
+# [MATCH] @19929230000 ns | Byte #156 [0xef] Matched OK
+# [MATCH] @20016050000 ns | Byte #157 [0x37] Matched OK
+# [MATCH] @20381770000 ns | Byte #158 [0x5a] Matched OK
+# [MATCH] @20468590000 ns | Byte #159 [0x00] Matched OK
+# [MATCH] @20555410000 ns | Byte #160 [0x07] Matched OK
+# [MATCH] @20642230000 ns | Byte #161 [0xf6] Matched OK
+# [MATCH] @20729050000 ns | Byte #162 [0xfd] Matched OK
+# [MATCH] @20815870000 ns | Byte #163 [0x04] Matched OK
+# [MATCH] @20902690000 ns | Byte #164 [0x0b] Matched OK
+# [MATCH] @20989510000 ns | Byte #165 [0x12] Matched OK
+# [MATCH] @21076330000 ns | Byte #166 [0x19] Matched OK
+# [MATCH] @21163150000 ns | Byte #167 [0x20] Matched OK
+# [MATCH] @21249970000 ns | Byte #168 [0x54] Matched OK
+# [MATCH] @21336790000 ns | Byte #169 [0x5a] Matched OK
+# [MATCH] @21423610000 ns | Byte #170 [0x00] Matched OK
+# [MATCH] @21510430000 ns | Byte #171 [0x01] Matched OK
+# [MATCH] @21597250000 ns | Byte #172 [0x27] Matched OK
+# [MATCH] @21684070000 ns | Byte #173 [0x28] Matched OK
+# [MATCH] @21770890000 ns | Byte #174 [0x5a] Matched OK
+# [MATCH] @21857710000 ns | Byte #175 [0x00] Matched OK
+# [MATCH] @21944530000 ns | Byte #176 [0x02] Matched OK
+# [MATCH] @22031350000 ns | Byte #177 [0x2e] Matched OK
+# [MATCH] @22118170000 ns | Byte #178 [0x35] Matched OK
+# [MATCH] @22204990000 ns | Byte #179 [0x65] Matched OK
+# [MATCH] @22356790000 ns | Byte #180 [0x5a] Matched OK
+# [MATCH] @22443610000 ns | Byte #181 [0x00] Matched OK
+# [MATCH] @22530430000 ns | Byte #182 [0x04] Matched OK
+# [MATCH] @22617250000 ns | Byte #183 [0x3c] Matched OK
+# [MATCH] @22704070000 ns | Byte #184 [0x43] Matched OK
+# [MATCH] @22790890000 ns | Byte #185 [0x4a] Matched OK
+# [MATCH] @22877710000 ns | Byte #186 [0x51] Matched OK
+# [MATCH] @22964530000 ns | Byte #187 [0x1e] Matched OK
+# [MATCH] @23295570000 ns | Byte #188 [0x5a] Matched OK
+# [MATCH] @23382390000 ns | Byte #189 [0x00] Matched OK
+# [MATCH] @23469210000 ns | Byte #190 [0x00] Matched OK
+# [MATCH] @23556030000 ns | Byte #191 [0x00] Matched OK
+# [MATCH] @24022010000 ns | Byte #192 [0x5a] Matched OK
+# [MATCH] @24108830000 ns | Byte #193 [0x00] Matched OK
+# [MATCH] @24195650000 ns | Byte #194 [0x03] Matched OK
+# [MATCH] @24282470000 ns | Byte #195 [0x7b] Matched OK
+# [MATCH] @24369290000 ns | Byte #196 [0x82] Matched OK
+# [MATCH] @24456110000 ns | Byte #197 [0x89] Matched OK
+# [MATCH] @24542930000 ns | Byte #198 [0x89] Matched OK
+# [MATCH] @24751130000 ns | Byte #199 [0x5a] Matched OK
+# [MATCH] @24837950000 ns | Byte #200 [0x00] Matched OK
+# [MATCH] @24924770000 ns | Byte #201 [0x03] Matched OK
+# [MATCH] @25011590000 ns | Byte #202 [0x90] Matched OK
+# [MATCH] @25098410000 ns | Byte #203 [0x97] Matched OK
+# [MATCH] @25185230000 ns | Byte #204 [0x9e] Matched OK
+# [MATCH] @25272050000 ns | Byte #205 [0xc8] Matched OK
+# =================================================================
+#  VERIFICATION TESTBENCH SUMMARY
+# =================================================================
+#  UART Bytes Tested    : 206 / 206
+#  UART Bytes Matched   : 206
+#  SPI MOSI Transfers   : 126 / 126
+#  SPI MOSI Matched     : 126
+#  'done' Pulses Count  : 26
+#  Total Error Count    : 0
+# -----------------------------------------------------------------
+# RESULT: PASS
+# Total Errors: 0
+# STATUS: STAGE 3 SELF-CHECKING VERIFICATION SUCCEEDED!
+# =================================================================
+# ** Note: $finish    : ../03_tb/tb_uart_spi_bridge.v(435)
+#    Time: 25358850 ns  Iteration: 0  Instance: /tb_uart_spi_bridge
+# End time: 16:21:18 on Nov 22,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 3

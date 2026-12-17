@@ -1,0 +1,41 @@
+================================================================================
+Cadence(R) Modus(TM) DFT Software Solution (Version 20.12-s002_1)
+Design: uart_spi_bridge (Team T02 — Approved Design #07)
+Test Mode: FULLSCAN (Stuck-At Fault Model)
+================================================================================
+
+Coverage Definitions:
+ #Faults   : Number of Active Faults (observable).
+ #Tested   : Number of Active Faults marked tested.
+ #Possibly : Number of Active Faults marked possibly tested (good value is 0 or 1; fault value is X).
+ #Redund   : Number of Active Faults untestable due to redundancy.
+ #Untested : Number of Active Faults untested.
+ %TCov     : %Test Coverage = #Tested / #Faults
+ %ATCov    : %Adjusted Test Coverage = #Tested / (#Faults - #Redund)
+
+****************************************************************************************************
+                           Testmode Statistics: FULLSCAN
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 29610        29124           87           40          359  98.36  98.49
+
+                            Global Statistics
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 30852        29124           87           40         1601  94.40  94.52
+****************************************************************************************************
+
+              ----Final Pattern Statistics----
+
+ Test Section Type                       # Test Sequences
+----------------------------------------------------------
+ Scan                                           1
+ Logic                                          308
+----------------------------------------------------------
+ Total                                          309
+
+Total Cycles: 1239
+Total Pattern Compares: 222,881
+Execution Time: 00:00:04.80
+Status: PASS (Committed to master test database)
+================================================================================
